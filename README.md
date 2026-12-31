@@ -1,75 +1,48 @@
-# React + TypeScript + Vite
+# RO Control
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+เว็บต้นแบบสำหรับผู้ดูแลตู้จ่ายน้ำ RO สร้างด้วย React, TypeScript และ Vite
 
-Currently, two official plugins are available:
+## เริ่มใช้งาน
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+pnpm install
+pnpm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+เปิดที่อยู่ที่แสดงในหน้าต่างคำสั่ง รหัสผ่านทดลองเริ่มต้นคือ `123456`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ทดลองระบบ
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- หน้าแรกแสดงระดับน้ำ รายได้ เวลาจ่าย และสถานะอุปกรณ์จำลอง
+- กดหมุนดูถัง 3D แล้วลากภาพเพื่อเปลี่ยนมุมมอง
+- หยอดเหรียญ 1 / 2 / 5 บาท แล้วกดเริ่มจ่ายน้ำ สามารถหยุดชั่วคราวและจ่ายต่อได้
+- ตั้งเวลาจ่ายแต่ละราคาและอัตราการไหลเพื่อคำนวณปริมาณน้ำโดยประมาณ
+- ตั้งเวลาไฟตู้ตามเวลาไทย หรือเลือกเปิดและปิดด้วยมือ
+- ดูประวัติรับเหรียญ และปรับระดับน้ำในหน้าจำลองระบบ
 
+ค่าเริ่มต้นคือถัง 200 ลิตร น้ำ 150 ลิตร อัตราการไหล 2 ลิตรต่อนาที และเวลาจ่าย 10 / 20 / 50 วินาทีตามลำดับ ควรปรับตามผลการวัดจริง
+
+## ขอบเขตของต้นแบบ
+
+ระบบทำงานในเบราว์เซอร์ทั้งหมด ยังไม่มีการเชื่อมต่อ ESP32 ค่าตั้งค่าและประวัติถูกเก็บใน localStorage ของเบราว์เซอร์ ส่วนสถานะการจ่ายน้ำจะเริ่มใหม่เมื่อรีโหลดหน้าเว็บ
+
+รหัสผ่านในต้นแบบเก็บอยู่ในเบราว์เซอร์ จึงยังไม่เหมาะกับการใช้งานจริง ก่อนควบคุมเครื่องจริงต้องเพิ่มการตรวจสอบสิทธิ์ฝั่งอุปกรณ์หรือเซิร์ฟเวอร์ และให้ ESP32 ควบคุมการหยุดฉุกเฉิน ระดับน้ำ และเวลาจ่ายได้แม้เว็บหลุด การติดตั้งวงจร 220 VAC และอุปกรณ์ป้องกันควรดำเนินการโดยช่างไฟฟ้าที่มีคุณสมบัติ
+
+## ตรวจสอบโปรเจกต์
+
+```powershell
+pnpm run build
+pnpm run lint
 ```
+
+## โครงสร้างโค้ด
+
+- `src/App.tsx` ประกอบหน้าจอตามเมนู
+- `src/components/` ส่วนแสดงผลและฟอร์มที่นำกลับมาใช้ได้
+- `src/pages/` องค์ประกอบของแต่ละหน้า
+- `src/hooks/useRoSystem.ts` สถานะ การจำลอง และการบันทึกข้อมูล
+- `src/types.ts` ชนิดข้อมูลที่ใช้ร่วมกัน
+- `src/config.ts` ค่าเริ่มต้นและรายการเมนู
+- `src/utils.ts` ฟังก์ชันจัดรูปแบบและคำนวณเวลา
+- `src/App.css` รูปแบบหน้าจอ และ `src/index.css` รูปแบบพื้นฐาน
+
