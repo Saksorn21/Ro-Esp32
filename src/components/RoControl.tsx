@@ -16,12 +16,13 @@ export function RoControl({settings, sim, onSave}: {settings: RoSettings; sim: S
     onSave(draft)
     setOpen(false)
   }
+  // <span className={'chevron '+(open ? 'expanded' : '')}>⌄</span>
   const modeLabel = settings.roMode === 'immediate' ? 'เติมหลังจ่ายน้ำ' : settings.roMode === 'threshold' ? `เริ่มที่ ${settings.roStartPercent}%` : 'ปิดการเติมน้ำ'
   return <div className="ro-control">
     <button className="ro-toggle" type="button" onClick={toggle} aria-expanded={open} aria-controls="ro-options">
       <span className="row-icon"><Icon name="drop"/></span><span className="ro-title"><strong>ปั๊ม RO</strong><small>24 VDC · {modeLabel}</small></span>
       <Status on={sim.ro} label={sim.ro ? 'ทำงาน' : sim.roDelay !== null ? 'รอเริ่ม' : 'หยุด'}/>
-      <span className={'chevron '+(open ? 'expanded' : '')}>⌄</span>
+     
     </button>
     {sim.roDelay !== null && <p className="ro-countdown">เริ่มเติมใน {sim.roDelay} วินาที</p>}
     {open && <form id="ro-options" className="ro-options" onSubmit={submit}>
