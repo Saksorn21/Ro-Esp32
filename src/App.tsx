@@ -10,7 +10,7 @@ import './App.css'
 
 function App() {
   const system = useRoSystem()
-  if (!system.authenticated) return <Login password={system.settings.password} onLogin={system.login}/>
+  if (!system.authenticated) return <Login mode={system.mode} onMode={system.setMode} onLogin={system.login}/>
   return <AppLayout system={system}>
     {system.page === 'overview' && <OverviewPage system={system}/>}
     {system.page === 'prices' && <PricesPage system={system}/>}

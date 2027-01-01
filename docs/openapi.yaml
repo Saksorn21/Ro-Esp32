@@ -1,0 +1,166 @@
+openapi: 3.1.0
+info:
+  title: RO Control v2 bench API
+  version: 2.0.0
+  description: Bench simulation only; the firmware has no physical GPIO outputs.
+servers:
+  - url: /api/v2
+security:
+  - bearer: []
+paths:
+  /login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: {type: string, format: password}
+                now: {type: integer, description: Optional Unix epoch milliseconds for bench display}
+      responses:
+        '200':
+          description: Session token
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, expiresIn]
+                properties:
+                  token: {type: string}
+                  expiresIn: {type: integer}
+        '401': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /logout:
+    post:
+      responses:
+        '200':
+          description: Session revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: {type: boolean}
+        '401': {$ref: '#/components/responses/Error'}
+  /snapshot:
+    get:
+      responses:
+        '200': {$ref: '#/components/responses/Snapshot'}
+        '401': {$ref: '#/components/responses/Error'}
+  /settings:
+    put:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DeviceSettings'}
+      responses:
+        '200': {$ref: '#/components/responses/Snapshot'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+  /commands:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [action, amount]
+                  properties:
+                    action: {const: coin}
+                    amount: {enum: [1, 2, 5]}
+                - type: object
+                  required: [action, liters]
+                  properties:
+                    action: {const: level}
+                    liters: {type: number, minimum: 0, maximum: 200}
+                - type: object
+                  required: [action]
+                  properties:
+                    action: {enum: [start, pause, cancel]}
+      responses:
+        '200': {$ref: '#/components/responses/Snapshot'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  responses:
+    Error:
+      description: Request rejected
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: {type: string}
+    Snapshot:
+      description: Authoritative state
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Snapshot'}
+  schemas:
+    DeviceSettings:
+      type: object
+      required: [seconds, flow, on, off, lightMode, roMode, roDelaySeconds, roStartPercent]
+      properties:
+        seconds:
+          type: object
+          required: ['1', '2', '5']
+          properties:
+            '1': {type: integer, minimum: 1, maximum: 3600}
+            '2': {type: integer, minimum: 1, maximum: 3600}
+            '5': {type: integer, minimum: 1, maximum: 3600}
+        flow: {type: number, minimum: 0.1, maximum: 100}
+        on: {type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'}
+        off: {type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'}
+        lightMode: {enum: [auto, 'on', 'off']}
+        roMode: {enum: [immediate, threshold, 'off']}
+        roDelaySeconds: {type: integer, minimum: 0, maximum: 3600}
+        roStartPercent: {type: integer, minimum: 1, maximum: 94}
+    Receipt:
+      type: object
+      required: [id, time, amount, seconds]
+      properties:
+        id: {type: integer}
+        time: {type: integer}
+        amount: {enum: [1, 2, 5]}
+        seconds: {type: integer}
+        roundId: {type: integer}
+        status: {enum: [accepted, interrupted, completed, cancelled, legacy]}
+    Snapshot:
+      type: object
+      required: [apiVersion, deviceMode, simulationAllowed, remoteDispenseAllowed, now, light, settings, sim, entries]
+      properties:
+        apiVersion: {const: 2}
+        deviceMode: {enum: [bench, live]}
+        simulationAllowed: {type: boolean}
+        remoteDispenseAllowed: {type: boolean}
+        now: {type: integer}
+        light: {type: boolean}
+        settings: {$ref: '#/components/schemas/DeviceSettings'}
+        sim:
+          type: object
+          required: [liters, ro, roDelay, credit, queued, remaining, dispensing, roundId]
+          properties:
+            liters: {type: number, minimum: 0, maximum: 200}
+            ro: {type: boolean}
+            roDelay: {type: [number, 'null']}
+            credit: {type: integer, minimum: 0}
+            queued: {type: integer, minimum: 0, maximum: 3600}
+            remaining: {type: number, minimum: 0, maximum: 3600}
+            dispensing: {type: boolean}
+            roundId: {type: [integer, 'null']}
+        entries:
+          type: array
+          items: {$ref: '#/components/schemas/Receipt'}

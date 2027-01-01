@@ -23,7 +23,7 @@ export function RoControl({settings, sim, onSave}: {settings: RoSettings; sim: S
       <Status on={sim.ro} label={sim.ro ? 'ทำงาน' : sim.roDelay !== null ? 'รอเริ่ม' : 'หยุด'}/>
       <span className={'chevron '+(open ? 'expanded' : '')}>⌄</span>
     </button>
-    {sim.roDelay !== null && <p className="ro-countdown">เริ่มเติมใน {sim.roDelay} วินาที</p>}
+    {sim.roDelay !== null && <p className="ro-countdown">เริ่มเติมใน {Math.ceil(sim.roDelay)} วินาที</p>}
     {open && <form id="ro-options" className="ro-options" onSubmit={submit}>
       <label>โหมดเติมน้ำเข้าถัง<select value={draft.roMode} onChange={e => setDraft({...draft, roMode: e.target.value as RoMode})}>
         <option value="immediate">1. เติมเมื่อน้ำลดจากการจ่าย</option>

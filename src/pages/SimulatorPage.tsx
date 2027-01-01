@@ -7,6 +7,6 @@ export function SimulatorPage({system}: {system: RoSystem}) {
   return <>
     <PageHeading eyebrow="SIMULATION" title="จำลองระบบ" description="ทดสอบระดับน้ำและการจ่ายก่อนเชื่อมต่ออุปกรณ์จริง"/>
     <SimulationPanel system={system}/>
-    <PasswordSettings system={system}/>
+    {system.mode === 'local' && <PasswordSettings system={system}/>}
   </>
 }

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local API target / secrets and PlatformIO output
+.env.local
+.env.*.local
+firmware/esp32/src/secrets.h
+firmware/esp32/.pio/
