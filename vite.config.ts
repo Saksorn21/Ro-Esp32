@@ -7,5 +7,6 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
+  server: { proxy: { '/api/v1': 'http://127.0.0.1:8787' } },
   plugins: [react()],
 })

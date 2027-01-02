@@ -13,6 +13,6 @@ export function PaymentHistory({entries, total}: {entries: Entry[]; total: numbe
           <td>{entry.seconds} วินาที</td>
         </tr>)}</tbody>
       </table>
-    </div> : <p className="empty">ยังไม่มีรายการ ลองหยอดเหรียญในหน้าภาพรวมระบบ</p>}
+    </div> : <p className="empty">ยังไม่มีรายการ</p>}
   </section>
 }

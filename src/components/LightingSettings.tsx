@@ -3,11 +3,11 @@ import { Status } from './Status'
 import type { LightMode } from '../types'
 import type { RoSystem } from '../hooks/useRoSystem'
 
-export function LightingSettings({system}: {system: RoSystem}) {
+export function LightingSettings({system}: {system: Pick<RoSystem, 'draft'|'setDraft'|'saveSettings'> & {light?: boolean}}) {
   const {draft, setDraft, saveSettings, light} = system
   return <form className="card form-card" onSubmit={saveSettings}>
     <h2>การทำงานของไฟ</h2>
-    <Status on={light} label={light ? 'ไฟเปิดอยู่' : 'ไฟปิดอยู่'}/>
+    {light === undefined ? <span>ไม่มีข้อมูลล่าสุด</span> : <Status on={light} label={light ? 'ไฟเปิดอยู่' : 'ไฟปิดอยู่'}/> }
     <label>
       โหมดการทำงาน
       <select value={draft.lightMode} onChange={e => setDraft({...draft, lightMode: e.target.value as LightMode})}>

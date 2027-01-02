@@ -1,0 +1,14 @@
+{
+  "name": "ro-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "migrate": "wrangler d1 migrations apply ro-water --local",
+    "test": "node --test ../tests/*.test.mjs",
+    "check": "tsc --noEmit",
+    "bootstrap": "node bootstrap.ts"
+  },
+  "dependencies": { "hono": "^4.12.0", "zod": "4.6.7" },
+  "devDependencies": { "wrangler": "^4.0.0", "typescript": "^6.0.0", "@types/node": "^26.0.0" }
+}

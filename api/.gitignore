@@ -1,0 +1,6 @@
+.wrangler/
+.dev.vars*
+.env*
+bootstrap.sql
+device-token.txt
+local*.sqlite*

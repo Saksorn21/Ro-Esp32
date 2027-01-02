@@ -2,7 +2,7 @@ import { Icon } from './Icons'
 import { denominations } from '../config'
 import type { RoSystem } from '../hooks/useRoSystem'
 
-export function PriceSettings({system}: {system: RoSystem}) {
+export function PriceSettings({system}: {system: Pick<RoSystem, 'draft'|'setDraft'|'saveSettings'>}) {
   const {draft, setDraft, saveSettings} = system
   return <form className="card form-card" onSubmit={saveSettings}>
     <h2>อัตราการจ่ายน้ำ</h2>

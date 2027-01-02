@@ -1,3 +1,4 @@
+import { LiveApp } from './LiveApp'
 import { AppLayout } from './components/AppLayout'
 import { Login } from './components/Login'
 import { useRoSystem } from './hooks/useRoSystem'
@@ -8,7 +9,7 @@ import { HistoryPage } from './pages/HistoryPage'
 import { SimulatorPage } from './pages/SimulatorPage'
 import './App.css'
 
-function App() {
+function DemoApp() {
   const system = useRoSystem()
   if (!system.authenticated) return <Login password={system.settings.password} onLogin={system.login}/>
   return <AppLayout system={system}>
@@ -20,4 +21,6 @@ function App() {
   </AppLayout>
 }
  
-export default App
+export default function App() {
+  return import.meta.env.VITE_RO_MODE === 'api' ? <LiveApp/> : <DemoApp/>
+}
