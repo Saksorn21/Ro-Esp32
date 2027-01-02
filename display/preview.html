@@ -1,0 +1,51 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RO WATER • ทดสอบหน้าจอ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-content:center;background:#060e1a;color:#f4faff;font:16px Tahoma,sans-serif;text-align:center}
+main{width:min(92vw,540px);container-type:inline-size}
+header,footer,.pair,.row{display:flex;justify-content:space-between;align-items:center}
+header{font:12px monospace;color:#8ca6bc;letter-spacing:1px;margin-bottom:16px}
+section{background:#0c1729;border-radius:4cqw;padding:2.5cqw;box-shadow:0 0 0 1px #294059,0 20px 80px #0006;font-size:4cqw;height:75cqw}
+.row{height:7.5cqw;padding:0 2cqw}strong{letter-spacing:.18em}#status{color:#69e5c3}
+.hero{position:relative;overflow:hidden;isolation:isolate;height:20.6cqw;display:grid;place-content:center;border-radius:3cqw}
+.hero:before,.foam{content:"";position:absolute;inset:0;opacity:0;transition:opacity .7s;z-index:-1}
+.hero:before{background:radial-gradient(ellipse at center top,#008dc7,#103457 88%)}
+.on .hero:before,.on .foam{opacity:1}
+.foam{background:radial-gradient(ellipse at 50% 85%,#26e5ff55,transparent 70%);animation:pulse 2.5s infinite alternate}
+@keyframes pulse{to{filter:brightness(1.8)}}
+i{position:absolute;border:1px solid #98f7ff;border-radius:100%;bottom:-5cqw;animation:rise linear infinite}
+@keyframes rise{0%,100%{opacity:0}50%{opacity:.9;transform:translate(1cqw,-14cqw)}100%{transform:translate(-1cqw,-27cqw)}}
+b{font-size:9cqw}small{color:#b6daef;font-size:3.8cqw}.pair{margin:1.6cqw 0;gap:2.5cqw}.pair div,footer{background:#1b2d46;border-radius:3cqw;display:grid;place-content:center;width:100%;height:14.4cqw;font-size:5cqw}
+aside{display:flex;justify-content:space-around;color:#a4c6e2;height:8cqw;align-items:center;font-size:3.7cqw}
+footer{height:16.8cqw;display:flex;justify-content:space-around;background:#15334b;color:#71f3ef;font-size:8cqw;font-variant-numeric:tabular-nums}
+button{margin:24px 0 8px;background:#73eee5;color:#07283c;border:none;border-radius:28px;padding:12px 32px;font:bold 17px Tahoma;cursor:pointer}
+p{color:#8ca6bc;font-size:14px}
+</style>
+<main><header><span>RO WATER / DEMO</span>ILI9341 · 320 × 240</header>
+<section><div class="row"><strong>RO WATER</strong><span id="status">พร้อมใช้งาน</span></div>
+<div class="hero"><div class="foam"></div><small>เครดิตคงเหลือ</small><b>5.00 บาท</b></div>
+<div class="pair"><div><small>น้ำที่จ่ายได้โดยประมาณ</small>5.00 ลิตร</div><div><small>ยอดเงินสะสม</small>1,250 บาท</div></div>
+<aside><span id="pump">ปั๊มจ่าย · ปิด</span><span>ปั๊ม RO · ปิด</span><span>ระบบกรอง · ปกติ</span></aside>
+<footer><small>เวลาจ่ายน้ำคงเหลือ</small><span id="time">00:30</span></footer></section>
+<button>เริ่มจ่ายน้ำ</button><p>จำลองบนหน้าจอเท่านั้น ไม่มีการสั่งปั๊มจริง</p></main>
+<script>
+const el=s=>document.querySelector(s),btn=el('button')
+for(let i=0;i<6;i++){
+ const bubble=document.createElement('i'),d=(5+i*7%9)/3.2
+ bubble.style.cssText='width:'+d+'cqw;height:'+d+'cqw;left:'+((i<3?15:235)+22*(i%3))/3.2+'cqw;animation-duration:'+(1.8+i*.27)+'s;animation-delay:-'+i*.7+'s'
+ el('.foam').append(bubble)
+}
+let timer=null,left=30
+function render(){
+ document.body.classList.toggle('on',timer!==null)
+ el('#time').textContent='00:'+String(left).padStart(2,'0')
+ el('#status').textContent=timer?'กำลังจ่ายน้ำ':left===30?'พร้อมใช้งาน':left?'หยุดชั่วคราว':'จ่ายน้ำเสร็จ'
+ el('#pump').textContent='ปั๊มจ่าย · '+(timer?'เปิด':'ปิด')
+ btn.textContent=timer?'หยุดชั่วคราว':left===30?'เริ่มจ่ายน้ำ':left?'จ่ายน้ำต่อ':'เริ่มใหม่'
+}
+btn.onclick=()=>{
+ if(timer){clearInterval(timer);timer=null}
+ else{if(!left)left=30;timer=setInterval(()=>{if(!--left){clearInterval(timer);timer=null}render()},1000)}
+ render()
+}
+</script></html>

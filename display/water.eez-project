@@ -1,0 +1,573 @@
+{
+  "objID": "6666cd76-f969-5646-9e7b-e39d750cc7d9",
+  "settings": {
+    "objID": "e007d988-9fba-797d-72e9-efc33ca6d05c",
+    "general": {
+      "objID": "fd434352-2277-c4a8-e87e-e96cfcbf2305",
+      "projectVersion": "v3",
+      "projectType": "lvgl",
+      "extensions": [],
+      "imports": [],
+      "displayBorderRadius": 0,
+      "colorBpp": "16",
+      "bitmapColorFormat": "RGB",
+      "resourceFiles": [],
+      "hiddenWidgetLines": "dimmed",
+      "dimmedLinesOpacity": "20",
+      "embedBitmaps": true,
+      "embedFonts": true,
+      "cacheFonts": false,
+      "lvglVersion": "9.2.2",
+      "displayWidth": 320,
+      "displayHeight": 240,
+      "flowSupport": false
+    },
+    "build": {
+      "objID": "72794a43-a0fc-13c2-7eb5-67dd952141a4",
+      "configurations": [
+        {
+          "objID": "bba0546c-06b8-604d-c43e-ecf1963e7492",
+          "name": "Default"
+        }
+      ],
+      "files": [],
+      "separateFolderForImagesAndFonts": false,
+      "imageExportMode": "source",
+      "fontExportMode": "source",
+      "fileSystemPath": "",
+      "lvglInclude": "lvgl.h",
+      "screensLifetimeSupport": false,
+      "useDockerDesktop": false,
+      "generateSourceCodeForEezFramework": false,
+      "compressFlowDefinition": false,
+      "executionQueueSize": 1000,
+      "expressionEvaluatorStackSize": 20,
+      "destinationFolder": "src/ui"
+    }
+  },
+  "variables": {
+    "objID": "c6c71e16-53e1-217f-d03b-cef56c6b037a",
+    "globalVariables": [],
+    "structures": [],
+    "enums": [],
+    "namedExpressions": []
+  },
+  "actions": [],
+  "userPages": [
+    {
+      "objID": "f7f15531-2f0d-6247-72af-17ad3967f8e0",
+      "components": [
+        {
+          "type": "LVGLScreenWidget",
+          "identifier": "",
+          "left": 0,
+          "top": 0,
+          "width": 320,
+          "height": 240,
+          "leftUnit": "px",
+          "topUnit": "px",
+          "widthUnit": "px",
+          "heightUnit": "px",
+          "localStyles": {
+            "definition": {
+              "MAIN": {
+                "DEFAULT": {
+                  "bg_color": "#0C1729",
+                  "bg_opa": 255
+                }
+              }
+            }
+          },
+          "children": [
+            {
+              "type": "LVGLPanelWidget",
+              "identifier": "water_glow",
+              "left": 8,
+              "top": 32,
+              "width": 304,
+              "height": 66,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#007FB9",
+                      "bg_opa": 0,
+                      "radius": 10,
+                      "border_width": 0
+                    }
+                  }
+                }
+              },
+              "children": [],
+              "scrollbarMode": "OFF"
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "brand",
+              "left": 6,
+              "top": 8,
+              "width": 110,
+              "height": 22,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#FFFFFF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_16"
+                    }
+                  }
+                }
+              },
+              "text": "RO WATER",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "system_status",
+              "left": 190,
+              "top": 9,
+              "width": 120,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#69E5C3",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "READY",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "credit_title",
+              "left": 60,
+              "top": 37,
+              "width": 200,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#B2DAEF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "CREDIT / THB",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "credit_value",
+              "left": 55,
+              "top": 55,
+              "width": 210,
+              "height": 38,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#FFFFFF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_32"
+                    }
+                  }
+                }
+              },
+              "text": "0.00",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLPanelWidget",
+              "identifier": "water_volume_card",
+              "left": 8,
+              "top": 103,
+              "width": 148,
+              "height": 46,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#1B2D46",
+                      "bg_opa": 255,
+                      "radius": 10,
+                      "border_width": 0
+                    }
+                  }
+                }
+              },
+              "children": [],
+              "scrollbarMode": "OFF"
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "water_volume_title",
+              "left": 8,
+              "top": 108,
+              "width": 148,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#ABC4DB",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "EST. WATER",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "water_volume",
+              "left": 8,
+              "top": 125,
+              "width": 148,
+              "height": 24,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#FFFFFF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_18"
+                    }
+                  }
+                }
+              },
+              "text": "0.00 L",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLPanelWidget",
+              "identifier": "total_money_card",
+              "left": 164,
+              "top": 103,
+              "width": 148,
+              "height": 46,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#1B2D46",
+                      "bg_opa": 255,
+                      "radius": 10,
+                      "border_width": 0
+                    }
+                  }
+                }
+              },
+              "children": [],
+              "scrollbarMode": "OFF"
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "total_money_title",
+              "left": 164,
+              "top": 108,
+              "width": 148,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#ABC4DB",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "TOTAL / THB",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "total_money",
+              "left": 164,
+              "top": 125,
+              "width": 148,
+              "height": 24,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#FFFFFF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_18"
+                    }
+                  }
+                }
+              },
+              "text": "0.00",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "pump_status",
+              "left": 5,
+              "top": 157,
+              "width": 102,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#A4C6E2",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "PUMP  --",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "ro_pump_status",
+              "left": 109,
+              "top": 157,
+              "width": 102,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#A4C6E2",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "RO  --",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "filter_status",
+              "left": 213,
+              "top": 157,
+              "width": 102,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#A4C6E2",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "FILTER  --",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLPanelWidget",
+              "identifier": "timer_card",
+              "left": 8,
+              "top": 180,
+              "width": 304,
+              "height": 54,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#15334B",
+                      "bg_opa": 255,
+                      "radius": 10,
+                      "border_width": 0
+                    }
+                  }
+                }
+              },
+              "children": [],
+              "scrollbarMode": "OFF"
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "hint",
+              "left": 13,
+              "top": 199,
+              "width": 119,
+              "height": 20,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#BEE8FF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_14"
+                    }
+                  }
+                }
+              },
+              "text": "TIME LEFT",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            },
+            {
+              "type": "LVGLLabelWidget",
+              "identifier": "remaining_time",
+              "left": 135,
+              "top": 190,
+              "width": 165,
+              "height": 34,
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "localStyles": {
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#71F3EF",
+                      "text_align": "CENTER",
+                      "text_font": "MONTSERRAT_28"
+                    }
+                  }
+                }
+              },
+              "text": "00:00",
+              "textType": "literal",
+              "longMode": "CLIP",
+              "useStaticText": false
+            }
+          ],
+          "scrollbarMode": "OFF"
+        }
+      ],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "Main",
+      "left": 0,
+      "top": 0,
+      "width": 320,
+      "height": 240,
+      "scaleToFit": false,
+      "createAtStart": true,
+      "deleteOnScreenUnload": false
+    }
+  ],
+  "userWidgets": [],
+  "styles": [],
+  "bitmaps": [],
+  "colors": [
+    {
+      "objID": "e6c28e5a-fe7f-09ed-9223-17769968ebea",
+      "name": "bg"
+    }
+  ],
+  "themes": [
+    {
+      "objID": "a7943c4e-90c6-cf58-2c43-9f24cf4b097c",
+      "name": "default",
+      "colors": [
+        "#f0f0f0"
+      ]
+    }
+  ]
+}
